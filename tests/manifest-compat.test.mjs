@@ -15,11 +15,25 @@ import semver from "semver";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(fs.readFileSync(path.join(ROOT, "package.json"), "utf8"));
 
-/** DSH 运行时版本：闸门必须全部放行（含尚未发布的 0.2 正式版小版本）。 */
-const SUPPORTED_DSH = ["0.1.7-rc.2", "0.2.0-rc.1", "0.2.0-rc.2", "0.2.1", "0.2.9"];
+/**
+ * DSH 运行时版本：闸门必须全部放行。
+ * 0.3 线整条放行（alpha / rc / 正式 / 未发布小版本）：收窄到某个小版本会静默失效，
+ * 这正是 0.7.20 在 0.2.0-rc.2 上被整条跳过的原因。
+ */
+const SUPPORTED_DSH = [
+  "0.1.7-rc.2",
+  "0.2.0-rc.1",
+  "0.2.0-rc.2",
+  "0.2.1",
+  "0.2.9",
+  "0.3.0-alpha.1",
+  "0.3.0-rc.1",
+  "0.3.1",
+  "0.3.9",
+];
 
 /** 已发布且本插件实际验证过的 DSH 版本：这些要逐个登记，市场面板才能显示「兼容」。 */
-const VERIFIED_RELEASES = ["0.1.7-rc.2", "0.2.0-rc.1", "0.2.0-rc.2"];
+const VERIFIED_RELEASES = ["0.1.7-rc.2", "0.2.0-rc.1", "0.2.0-rc.2", "0.3.0-rc.1"];
 
 /**
  * 复刻 dsh-app-boot 的 evaluatePluginCompatibility 的 peer 判定部分。

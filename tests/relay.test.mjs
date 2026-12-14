@@ -235,6 +235,85 @@ test("relay: 无消息体响应（HEAD / 204）不读体、不误报截断", asy
   assert.deepEqual(log.list().filter((e) => !e.live).map((e) => e.status).sort(), [200, 204]);
 });
 
+// ── 自动直连回退（issue #16）──
+// 代理端口不通时，中继必须自己连目标：调用方（web_fetch 的 undici、第三方
+// EnvHttpProxyAgent）把中继地址缓存住了，收到 502 就是整条链路失败。
+const DEAD_PROXY = 19195; // 本文件没有人监听
+
+function fakeHealth() {
+  let down = false;
+  let marks = 0;
+  return {
+    isDown: () => down,
+    markDown() { marks += 1; down = true; },
+    forceDown() { down = true; },
+    get marks() { return marks; },
+  };
+}
+
+test("relay 回退：代理不可达 → CONNECT 自动改直连，并标记 health", async (t) => {
+  const target = await startTarget();
+  const health = fakeHealth();
+  const relay = createRelay({
+    getProxy: () => ({ protocol: "http", host: "127.0.0.1", port: DEAD_PROXY, noProxy: [] }),
+    health,
+    fallbackDirect: () => true,
+    timeoutMs: 2000,
+  });
+  const { port } = await relay.start();
+  t.after(() => { relay.stop(); target.close(); });
+
+  const sock = net.connect(port, "127.0.0.1");
+  await new Promise((r) => sock.once("connect", r));
+  sock.write(`CONNECT 127.0.0.1:${TARGET} HTTP/1.1\r\nHost: 127.0.0.1:${TARGET}\r\n\r\n`);
+  const head = await new Promise((resolve) => {
+    let acc = "";
+    const onData = (c) => { acc += c.toString("latin1"); if (acc.includes("\r\n\r\n")) { sock.removeListener("data", onData); resolve(acc); } };
+    sock.on("data", onData);
+  });
+  assert.match(head, /^HTTP\/1\.1 200/);
+  sock.write(`GET /fallback-tunnel HTTP/1.1\r\nHost: 127.0.0.1:${TARGET}\r\nConnection: close\r\n\r\n`);
+  const rest = head.slice(head.indexOf("\r\n\r\n") + 4) + await readAll(sock);
+  assert.match(rest, /TARGET-BODY:\/fallback-tunnel/);
+  assert.equal(health.marks, 1, "代理连不上就要记为不可达，后续连接不再撞墙");
+});
+
+test("relay 回退：明文请求改直连后必须用 origin-form（absolute-form 发给源站会被拒）", async (t) => {
+  const target = await startTarget();
+  const health = fakeHealth();
+  health.forceDown(); // 已知不可达：走「一开始就直连」的分支
+  const relay = createRelay({
+    getProxy: () => ({ protocol: "http", host: "127.0.0.1", port: DEAD_PROXY, noProxy: [] }),
+    health,
+    fallbackDirect: () => true,
+    timeoutMs: 2000,
+  });
+  const { port } = await relay.start();
+  t.after(() => { relay.stop(); target.close(); });
+
+  const resp = await exchangeOnce(port, `GET http://127.0.0.1:${TARGET}/origin-form HTTP/1.1\r\nHost: 127.0.0.1:${TARGET}\r\nConnection: close\r\n\r\n`);
+  const { statusLine, body } = parseHead(resp);
+  assert.match(statusLine, /^HTTP\/1\.1 200/);
+  assert.equal(decodeChunked(body), "TARGET-BODY:/origin-form");
+});
+
+test("relay 回退：关掉自动直连 → 仍按旧行为回 502", async (t) => {
+  const target = await startTarget();
+  const health = fakeHealth();
+  const relay = createRelay({
+    getProxy: () => ({ protocol: "http", host: "127.0.0.1", port: DEAD_PROXY, noProxy: [] }),
+    health,
+    fallbackDirect: () => false,
+    timeoutMs: 2000,
+  });
+  const { port } = await relay.start();
+  t.after(() => { relay.stop(); target.close(); });
+
+  const resp = await exchangeOnce(port, `GET http://127.0.0.1:${TARGET}/no-fallback HTTP/1.1\r\nHost: 127.0.0.1:${TARGET}\r\nConnection: close\r\n\r\n`);
+  assert.match(resp, /^HTTP\/1\.1 502/);
+  assert.equal(health.marks, 0, "开关关着就不该改 health");
+});
+
 test("relay: getProxy 返回 null（停用）→ 507 且日志记录失败", async (t) => {
   const log = createTrafficLog({});
   const relay = createRelay({ log, getProxy: () => null, timeoutMs: 2000 });

@@ -32,6 +32,9 @@ dsh plugin --profile web add github:mafeis/dsh-net-proxy
 |---|---|
 | 0.1 线（如 0.1.7-rc.2） | 兼容 |
 | 0.2 线（0.2.0-rc.1 / 0.2.0-rc.2 / 0.2.x） | 兼容（0.8.0 起） |
+| 0.3 线（0.3.0-alpha.1 起，含 rc 与全部 0.3.x） | 兼容 |
+
+区间写成 `>=0.2.0-rc.1 <0.4.0-0`，**按整条 0.3 线放行**而不是钉到某个小版本：DSH 的版本闸门按 peer 区间逐条核对，只要有一条不满足就静默跳过整个 bundle（不报错、不生效）。
 
 ## 主要功能
 
@@ -44,6 +47,8 @@ dsh plugin --profile web add github:mafeis/dsh-net-proxy
 **本地中继**：`web_fetch` 流量经本地回环中继过插件之手——可观测、可统计，同时解除 harness 层的 SOCKS5 限制（`socks5` 配置现在全覆盖）。中继端口在插件进程内终身不变，第三方单例代理组件的地址引用不会过期；中继意外停止时 5 秒内自动重装策略。
 
 **流量图表**：请求日志实时聚合为时间线 / 状态分布 / 耗时分布 / 通道分布 / 目标主机 TOP 10 五张自绘图表，前端纯函数聚合、零新增存储、5 秒刷新。
+
+**代理挂掉不再让 DSH 断网**（[#16](https://github.com/mafeis/dsh-net-proxy/issues/16)，0.8.4 起默认开启）：插件既包了全局 `fetch` 又往 harness 装了全局 dispatcher，代理端口一断，宿主自己的模型/账号请求会跟着 `ECONNREFUSED`。现在有一份共享的可达性状态：探针发现代理连不上就改走直连（当次失败的请求也立即重试直连），中继对已缓存的调用方同样自连目标，代理恢复后 2 秒内切回。设置页会出现红色横幅如实说明「当前其实没走代理」，不会让人误以为流量还在代理里。可在设置页关掉（`fallbackDirect: false`），关掉即恢复严格的「代理不通就失败」。
 
 **JSON 详情**：日志条目展开关键信息，「详情」弹窗内查看完整请求/响应内容；JSON 体自动渲染为可折叠树视图，完整内容按需加载（单条 ≤256KB / 总池 ≤4MB 硬上限）。
 
@@ -66,6 +71,7 @@ dsh plugin --profile web add github:mafeis/dsh-net-proxy
 | `timeout` | `60000` | 插件 fetch 转发的超时，单位毫秒，整数 1–2147483647；设置页以秒编辑 |
 | `alpn` | `http/1.1` | TLS ALPN 声明：`http/1.1`（只声明 HTTP/1.1）、`h2`（优先 h2，失败可降级）、`off`（不声明 ALPN）。见 [ALPN 与 h2 降级](#alpn-与-h2-降级) |
 | `h2Fallback` | `true` | `alpn: "h2"` 时，握手被重置（ECONNRESET 等）且尚未发出请求字节，则改按 HTTP/1.1 重试一次 |
+| `fallbackDirect` | `true` | 代理不可达时自动改走直连（见[主要功能](#主要功能)）；`false` = 严格按配置，代理不通就失败 |
 | `username` / `password` | 空 | 可选认证 |
 | `noProxy` | `["127.0.0.1","localhost","::1"]` | 命中则直连 |
 | `logEnabled` | `true` | 请求日志开关（关闭后不再记录新条目） |
