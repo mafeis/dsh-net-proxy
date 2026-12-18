@@ -1,5 +1,5 @@
 // eslint flat config —— dsh-net-proxy 门禁：兜语法/明显错误，不做风格洁癖。
-// 适配：私有 @deepseek-ai/* peer（CI 用 --legacy-peer-deps 安装）与 手写 UMD 的 lib/client.js。
+// 适配：私有 @deepseek-ai/* peer（CI 用 --legacy-peer-deps 安装）与 手写 UMD 的 src/client.js。
 import js from "@eslint/js";
 import globals from "globals";
 
@@ -23,8 +23,8 @@ export default [
     },
   },
   {
-    // 手写 UMD 浏览器 bundle（CommonJS 形态 + 浏览器/加载器全局）
-    files: ["lib/client.js"],
+    // 手写 UMD 浏览器源码（CommonJS 形态 + 浏览器/加载器全局）；lib/client.js 是压缩产物，不参与 lint
+    files: ["src/client.js"],
     languageOptions: {
       sourceType: "commonjs",
       globals: {

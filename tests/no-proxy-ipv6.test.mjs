@@ -1,4 +1,4 @@
-﻿import test from "node:test";
+import test from "node:test";
 import assert from "node:assert/strict";
 import { isNoProxy } from "../lib/proxy-fetch.js";
 
@@ -32,4 +32,11 @@ test("noProxy: 原有语义不回归", () => {
   assert.equal(isNoProxy("http://example.com/x", ["*"]), true);
   assert.equal(isNoProxy("http://localhost/x", ["<local>"]), true);
   assert.equal(isNoProxy("http://other.org/x", ["example.com"]), false);
+});
+
+test("noProxy: 接受已解析的 URL 对象（热路径复用解析结果）", () => {
+  const def = ["127.0.0.1", "localhost", "::1"];
+  assert.equal(isNoProxy(new URL("http://[::1]:8080/x"), def), true);
+  assert.equal(isNoProxy(new URL("https://api.example.com/x"), def), false);
+  assert.equal(isNoProxy(new URL("http://127.0.0.1/x"), def), true);
 });
