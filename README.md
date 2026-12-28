@@ -37,6 +37,7 @@ dsh plugin --profile web add dsh-net-proxy
 - **请求日志**：经过插件的请求一条一记（方法、URL、状态、耗时、流量、内容预览），只在内存里留最近 500 条，不落盘、不外发。点条目能看解析好的 JSON 详情。
 - **流量图表**：时间线、状态分布、耗时分布、通道分布、目标主机 Top 10，5 秒刷新。
 - **设置页**：开关即时生效，带连通性测试；配色跟随宿主主题。
+- **连接复用**：同一代理、同一目标的 HTTP/1.1 连接按需复用（keep-alive），减少重复建连和 TLS 握手；空闲连接会自动回收，不拖住进程退出。
 - **零额外依赖**：代理栈、日志、图表都是 Node 原生模块 + 自绘，不引第三方运行时包。
 
 ### 不代理的范围
@@ -82,7 +83,7 @@ dsh plugin --profile web add dsh-net-proxy
 `web_fetch` 走本地中继，日志里显示为 `CONNECT ...` 或明文 http 请求；如果你的代理被设成 `socks5` 也支持（中继会桥接）。若 `web_fetch` 完全没经过代理，先跑兼容自检（见下）。
 
 **兼容哪些 DSH 版本？**
-0.1 线、0.2 线、0.3 线（0.3.0-alpha.1 起，含 rc 和所有 0.3.x）。版本声明按整条线放行（`<0.4.0-0`）而不是钉小版本——DSH 只要有一条 peer 不满足就会静默跳过整个插件。
+0.1 线、0.2 线、0.3 线、0.4 线（0.3.0-alpha.1 起，含 rc 和所有 0.3.x / 0.4.x）。版本声明按整条线放行（`<0.5.0-0`）而不是钉小版本——DSH 只要有一条 peer 不满足就会静默跳过整个插件。
 
 **换 DSH 版本后插件不生效？**
 跑一下自检，它会用真实的 cordis + webserver 挂载插件并请求两条设置路由：
@@ -91,19 +92,19 @@ dsh plugin --profile web add dsh-net-proxy
 node tools/dsh-compat-probe.mjs <含 node_modules/@deepseek-ai 的目录>
 ```
 
-退出码非 0 说明挂载或路由有硬错误。
+它会优先挂载 `npm run build` 生成的发布入口 `dist/index.js`（与 DSH 实际加载的是同一份产物）；退出码非 0 说明挂载或路由有硬错误。
 
 ## 开发
 
 ```bash
 npm install          # 首次
-npm test             # 会自动构建 client 并跑全部测试
+npm test             # 会自动构建 client 和 server 并跑全部测试
 npm run lint
-npm run build        # src/client.js（可读源码）→ lib/client.js（发布用压缩产物）
+npm run build        # src/client.js → lib/client.js；lib/ → dist/index.js
 ```
 
 - 浏览器设置页源码在 `src/client.js`，**改完执行 `npm run build`**，发布包里是压缩后的 `lib/client.js`。
-- 主机侧代码在 `lib/`，无构建步骤。
+- 主机侧源码在 `lib/`（测试直接跑源码）；发布包里是 esbuild 打包压缩后的 `dist/index.js`。调试堆栈信息时优先看 `lib/` 源码。
 - 问题反馈：[GitHub Issues](https://github.com/mafeis/dsh-net-proxy/issues)
 - 变更历史：[GitHub Releases](https://github.com/mafeis/dsh-net-proxy/releases)
 

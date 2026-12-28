@@ -13,44 +13,57 @@ window.__ModuleLoader__.load({
 		var Input = Prm.Input;
 
 		var css =
-			[".npx-root{}",
-			".npx-header{padding:2px 0 4px}",
+			[".npx-root{container-type:inline-size;display:flex;flex-direction:column;gap:18px;min-height:0;color:var(--dsw-alias-label-primary)}",
+			".npx-top{display:flex;align-items:center;gap:16px;min-width:0;flex-wrap:wrap;flex:none}",
+			".npx-header{display:flex;align-items:center;gap:14px;min-width:0;flex:1}",
 			".npx-kicker{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dsw-alias-brand-primary,#4f8cff);font-weight:600}",
-			".npx-title{font-size:18px;font-weight:650;margin:2px 0 4px;color:var(--dsw-alias-label-primary)}",
-			".npx-intro{font-size:12.5px;color:var(--dsw-alias-label-tertiary);margin:0 0 14px;line-height:1.6}",
-			".npx-panel{display:flex;flex-direction:column;gap:14px;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:12px;padding:16px;background:var(--dsw-alias-bg-layer-2,#1a1e26)}",
-			".npx-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}",
-			".npx-panel-head h3{font-size:13px;font-weight:600;margin:0;color:var(--dsw-alias-label-primary)}",
-			".npx-badge{white-space:nowrap;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:500;background:var(--dsw-alias-bg-module-platform,#232733);color:var(--dsw-alias-label-secondary)}",
+			".npx-title{font-size:17px;font-weight:650;margin:0;color:var(--dsw-alias-label-primary);white-space:nowrap;line-height:1.4}",
+			".npx-intro{font-size:12.5px;color:var(--dsw-alias-label-tertiary);margin:0;line-height:1.5;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}",
+			".npx-badge{white-space:nowrap;border-radius:999px;padding:2px 10px;font-size:11px;font-weight:500;background:var(--dsw-alias-bg-module-platform,#232733);color:var(--dsw-alias-label-secondary);flex:none}",
 			".npx-badge.ok{color:var(--dsw-alias-label-success,#2ecc71)}",
 			".npx-badge.warn{color:var(--dsw-alias-label-warning,#f1c40f)}",
-			".npx-switch{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--dsw-alias-label-primary)}",
+			".npx-tabs{display:flex;gap:2px;margin-left:auto;flex:none}",
+			".npx-tab{appearance:none;border:none;background:none;cursor:pointer;font:inherit;font-size:13px;height:30px;padding:0 12px;border-radius:8px;color:var(--dsw-alias-label-tertiary);white-space:nowrap}",
+			".npx-tab:hover{color:var(--dsw-alias-label-primary)}",
+			".npx-tab.on{color:var(--dsw-alias-label-primary);font-weight:600;background:var(--dsw-alias-bg-layer-2,#1a1e26)}",
+			".npx-panel{display:flex;flex-direction:column;gap:20px;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:12px;padding:20px 22px;background:var(--dsw-alias-bg-layer-2,#1a1e26)}",
+			".npx-panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px}",
+			".npx-panel-head h3{font-size:13px;font-weight:600;margin:0;color:var(--dsw-alias-label-primary)}",
+			".npx-toggles{display:flex;align-items:center;flex-wrap:wrap;gap:12px 28px;min-height:32px}",
+			".npx-switch{display:flex;align-items:center;gap:9px;font-size:13px;line-height:1.4;color:var(--dsw-alias-label-primary);white-space:nowrap;min-height:32px}",
 			".npx-switch input{accent-color:var(--dsw-alias-brand-primary,#4f8cff);width:16px;height:16px;cursor:pointer}",
-			".npx-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}",
-			".npx-field{display:flex;flex-direction:column;gap:6px}",
-			".npx-field:has(> textarea){grid-column:1/-1}",
-			".npx-field-label{font-size:12px;color:var(--dsw-alias-label-secondary);font-weight:500}",
+			".npx-form input[type=checkbox]{accent-color:var(--dsw-alias-brand-primary,#4f8cff);width:16px;height:16px;cursor:pointer;margin:8px 0 0}",
+			".npx-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 24px;align-items:start}",
+			".npx-field{display:flex;flex-direction:column;gap:8px;min-width:0}",
+			".npx-field-label{font-size:12px;color:var(--dsw-alias-label-secondary);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.4}",
+			".npx-form select{appearance:auto;width:100%;height:32px;box-sizing:border-box;background:var(--dsw-alias-bg-layer-1,#12151b);color:var(--dsw-alias-label-primary);border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:8px;padding:0 10px;font:inherit;font-size:14px}",
+			".npx-form select:focus-visible,.npx-form input[type=checkbox]:focus-visible,.npx-switch input:focus-visible,.npx-tab:focus-visible,.npx-log-filter input:focus-visible{outline:2px solid var(--dsw-alias-brand-primary,#4f8cff);outline-offset:1px}",
+			".npx-form .npx-switch{min-height:32px}",
 			".npx-field-hint{font-size:11px;color:var(--dsw-alias-label-tertiary);line-height:1.5}",
 			".npx-full{grid-column:1/-1}",
+			"@container (max-width: 480px){.npx-form{grid-template-columns:1fr}}",
 			".npx-alert{border-radius:8px;padding:8px 12px;font-size:12px;line-height:1.5}",
 			".npx-alert.ok{background:rgba(46,204,113,.12);color:var(--dsw-alias-label-success)}",
 			".npx-alert.err{background:rgba(231,76,60,.12);color:var(--dsw-alias-label-danger,#e74c3c)}",
-			".npx-save{display:flex;gap:8px;align-items:center;margin-top:4px}",
-			".npx-probe{display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--dsw-alias-border-l2,#2a2f3a);padding-top:12px}",
-			".npx-probe-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;font-size:12px}",
-			".npx-probe-stat{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-layer-1,#12151b)}",
+			".npx-save{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:2px;min-height:36px}",
+			".npx-msg{font-size:12px;line-height:1.4}",
+			".npx-msg.ok{color:var(--dsw-alias-label-success,#2ecc71)}",
+			".npx-msg.err{color:var(--dsw-alias-label-danger,#e74c3c)}",
+			".npx-probe{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--dsw-alias-border-l2,#2a2f3a);padding-top:12px;min-height:36px}",
+			".npx-probe>.npx-alert{flex:1;min-width:180px}",
+			".npx-probe-stats{display:flex;gap:8px;flex-wrap:wrap;font-size:12px}",
+			".npx-probe-stat{display:flex;align-items:baseline;gap:6px;padding:5px 10px;border-radius:8px;background:var(--dsw-alias-bg-layer-1,#12151b)}",
 			".npx-probe-stat b{font-weight:600;font-size:13px;color:var(--dsw-alias-label-primary)}",
 			".npx-probe-stat span{font-size:11px;color:var(--dsw-alias-label-tertiary)}",
-			".npx-tabs{display:flex;gap:2px;border-bottom:1px solid var(--dsw-alias-border-l2,#2a2f3a);margin-bottom:14px}",
-			".npx-tab{appearance:none;border:none;background:none;cursor:pointer;font:inherit;font-size:13px;padding:8px 14px;color:var(--dsw-alias-label-tertiary);border-bottom:2px solid transparent;margin-bottom:-1px}",
-			".npx-tab.on{color:var(--dsw-alias-label-primary);font-weight:600;border-bottom-color:var(--dsw-alias-brand-primary,#4f8cff)}",
-			".npx-log-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;font-size:12px}",
-			".npx-log-stat{display:flex;flex-direction:column;gap:2px;padding:8px 10px;border-radius:8px;background:var(--dsw-alias-bg-layer-1,#12151b)}",
-			".npx-log-stat b{font-weight:600;font-size:14px;color:var(--dsw-alias-label-primary)}",
-			".npx-log-stat span{font-size:11px;color:var(--dsw-alias-label-tertiary)}",
-			".npx-log-head{display:flex;align-items:center;justify-content:space-between;gap:10px}",
-			".npx-log-hint{font-size:11px;color:var(--dsw-alias-label-tertiary);line-height:1.5}",
-			".npx-log-list{display:flex;flex-direction:column;gap:4px}",
+			".npx-log-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;font-size:12px}",
+			".npx-log-stat{display:flex;flex-direction:column;gap:2px;padding:8px 12px;border-radius:8px;background:var(--dsw-alias-bg-layer-1,#12151b)}",
+			".npx-log-stat b{font-weight:600;font-size:14px;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums}",
+			".npx-log-stat span{font-size:11px;color:var(--dsw-alias-label-tertiary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}",
+			".npx-log-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}",
+			".npx-log-hint{font-size:11px;color:var(--dsw-alias-label-tertiary);line-height:1.5;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}",
+			".npx-log-list{display:flex;flex-direction:column;gap:5px;overflow-y:auto;max-height:clamp(220px,44vh,560px);padding-right:2px;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--dsw-alias-border-l1,#39414f) transparent}",
+			".npx-log-list::-webkit-scrollbar{width:6px}",
+			".npx-log-list::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l1,#39414f);border-radius:3px}",
 			".npx-log-more{display:flex;justify-content:center;padding:2px 0 4px}",
 			// ── 日志列表（v0.7.9）：配色全部回归宿主主题变量，结构只留层次 ──
 			".npx-log-item{position:relative;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:9px;padding:7px 12px 7px 14px;background:var(--dsw-alias-bg-layer-1,#12151b);cursor:pointer;transition:border-color .14s,background .14s;overflow:hidden}",
@@ -59,11 +72,11 @@ window.__ModuleLoader__.load({
 			".npx-log-item:hover::before{width:5px}",
 			".npx-log-item.sel{border-color:var(--dsw-alias-brand-primary,#4f8cff);background:var(--dsw-alias-bg-layer-2,#161a23)}",
 			".npx-log-item.ok{--edge:var(--dsw-alias-label-success,#2ecc71)}.npx-log-item.err{--edge:var(--dsw-alias-label-danger,#e74c3c)}.npx-log-item.live{--edge:var(--dsw-alias-label-tertiary,#8b93a3)}",
-			".npx-log-line{display:flex;gap:9px;align-items:center;font-size:12px;flex-wrap:nowrap;min-width:0}",
+			".npx-log-line{display:flex;gap:9px;align-items:center;font-size:12.5px;flex-wrap:nowrap;min-width:0}",
 			".npx-log-m{flex:none;font-size:10.5px;font-weight:700;letter-spacing:.5px;color:var(--dsw-alias-label-secondary,#9fb0c8);background:var(--dsw-alias-bg-layer-2,#1a1e26);border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:5px;padding:1px 7px;white-space:nowrap}",
-			".npx-log-u{color:var(--dsw-alias-label-primary,#e2eaf5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:12.5px}",
+			".npx-log-u{color:var(--dsw-alias-label-primary,#e2eaf5);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:1;min-width:0;font-size:13px}",
 			".npx-log-b{color:var(--dsw-alias-label-tertiary,#7d8aa0);white-space:nowrap;font-size:11px;font-variant-numeric:tabular-nums}",
-			".npx-log-s{flex:none;min-width:34px;text-align:right;font-weight:700;font-size:12px;font-variant-numeric:tabular-nums}",
+			".npx-log-s{flex:none;min-width:34px;text-align:right;font-weight:700;font-size:12.5px;font-variant-numeric:tabular-nums}",
 			".npx-log-s.ok{color:var(--dsw-alias-label-success,#2ecc71)}.npx-log-s.err{color:var(--dsw-alias-label-danger,#e74c3c)}",
 			// 一次点击的轻量展开：关键元信息一行，不用弹窗
 			".npx-log-quick{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:7px 2px 2px;margin-top:6px;border-top:1px dashed var(--dsw-alias-border-l2,#2a2f3a);font-size:11px;color:var(--dsw-alias-label-tertiary,#93a2ba)}",
@@ -116,25 +129,26 @@ window.__ModuleLoader__.load({
 			".npx-json-kids{margin-left:2px}",
 			".npx-json .jcollapse{font-size:10px}",
 			".npx-log-empty{padding:24px;text-align:center;font-size:12px;color:var(--dsw-alias-label-tertiary)}",
-			".npx-chart-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}",
-			".npx-chart-card{position:relative;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:12px;padding:11px 12px 10px;background:linear-gradient(180deg,var(--dsw-alias-bg-layer-1,#141821) 0%,var(--dsw-alias-bg-layer-2,#1a1e26) 100%);min-width:0;overflow:hidden;transition:border-color .18s,box-shadow .18s}",
+			".npx-chart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px}",
+			".npx-chart-card{position:relative;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:12px;padding:12px 14px 11px;background:linear-gradient(180deg,var(--dsw-alias-bg-layer-1,#141821) 0%,var(--dsw-alias-bg-layer-2,#1a1e26) 100%);min-width:0;overflow:hidden;transition:border-color .18s,box-shadow .18s}",
 			".npx-chart-card:hover{border-color:var(--dsw-alias-brand-primary,#4f8cff);box-shadow:0 0 0 1px rgba(79,140,255,.25),0 6px 18px rgba(0,0,0,.25)}",
 			".npx-chart-card::before{content:'';position:absolute;inset:0 0 auto 0;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.14),transparent);pointer-events:none}",
 			".npx-chart-card.wide{grid-column:1/-1}",
-			".npx-chart-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--dsw-alias-label-secondary);margin:0 0 10px}",
+			".npx-chart-title{display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:var(--dsw-alias-label-secondary);margin:0 0 10px}",
 			".npx-chart-title::before{content:'';width:3px;height:12px;border-radius:2px;background:linear-gradient(180deg,var(--dsw-alias-brand-primary,#4f8cff),rgba(79,140,255,.25))}",
 			".npx-chart-sub{font-size:11px;color:var(--dsw-alias-label-tertiary);font-weight:400;margin-left:auto;font-variant-numeric:tabular-nums}",
 			".npx-svg{width:100%;height:auto;display:block}",
 			".npx-svg rect.bar{transition:filter .15s}",
 			".npx-svg rect.bar:hover{filter:brightness(1.3)}",
-			".npx-stat-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}",
+			".npx-stat-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px}",
 			".npx-stat{position:relative;display:flex;flex-direction:column;gap:2px;padding:10px 12px 9px;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:12px;background:linear-gradient(180deg,var(--dsw-alias-bg-layer-1,#141821) 0%,var(--dsw-alias-bg-layer-2,#1a1e26) 100%);overflow:hidden}",
+			".npx-stat-label,.npx-log-stat span{min-width:0;overflow:hidden;text-overflow:ellipsis}",
 			".npx-stat::after{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--sc,#4f8cff);opacity:.9}",
 			".npx-stat-label{font-size:11px;color:var(--dsw-alias-label-tertiary);letter-spacing:.04em}",
-			".npx-stat-value{font-size:18px;font-weight:650;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums;line-height:1.15}",
+			".npx-stat-value{font-size:17px;font-weight:650;color:var(--dsw-alias-label-primary);font-variant-numeric:tabular-nums;line-height:1.2}",
 			".npx-stat-value.err{color:var(--dsw-alias-label-danger,#e74c3c)}",
 			".npx-stat-value.ok{color:var(--dsw-alias-label-success,#2ecc71)}",
-			".npx-hbar-row{display:grid;grid-template-columns:minmax(90px,160px) 1fr auto;gap:10px;align-items:center;font-size:11.5px;padding:3px 6px;border-radius:7px;transition:background .15s}",
+			".npx-hbar-row{display:grid;grid-template-columns:minmax(90px,160px) 1fr auto;gap:10px;align-items:center;font-size:11.5px;padding:4px 6px;border-radius:7px;transition:background .15s}",
 			".npx-hbar-row:hover{background:rgba(255,255,255,.04)}",
 			".npx-hbar-name{color:var(--dsw-alias-label-primary);min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3;font-family:var(--dsw-font-mono,ui-monospace,monospace);font-size:11px}",
 			".npx-hbar-track{height:9px;border-radius:5px;background:var(--dsw-alias-bg-layer-2,#1a1e26);box-shadow:inset 0 1px 3px rgba(0,0,0,.45);overflow:hidden;display:block}",
@@ -146,9 +160,14 @@ window.__ModuleLoader__.load({
 			".npx-stack-seg:hover{filter:brightness(1.3)}",
 			".npx-stack-seg::after{content:'';position:absolute;inset:0 0 auto 0;height:46%;background:linear-gradient(180deg,rgba(255,255,255,.28),transparent)}",
 			".npx-legend{display:flex;flex-wrap:wrap;gap:5px 16px;margin-top:10px;font-size:11px;color:var(--dsw-alias-label-tertiary);font-variant-numeric:tabular-nums}",
+			".npx-hosts-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 18px}",
 			".npx-legend .npx-dot{box-shadow:0 0 6px currentColor}",
 			".npx-dot{display:inline-block;width:8px;height:8px;border-radius:4px;margin-right:5px}",
-			".npx-chart-empty{border:1px dashed var(--dsw-alias-border-l2,#2a2f3a);border-radius:10px;padding:22px;text-align:center;font-size:11.5px;color:var(--dsw-alias-label-tertiary)}"].join("");
+			".npx-chart-empty{border:1px dashed var(--dsw-alias-border-l2,#2a2f3a);border-radius:10px;padding:22px;text-align:center;font-size:11.5px;color:var(--dsw-alias-label-tertiary)}",
+			// 按设置页内容区宽度（不是窗口宽度）适配：DSH 弹窗在宽屏上内容区也只有约 400–600px
+			"@container (max-width: 620px){.npx-intro{display:none}.npx-log-hint{-webkit-line-clamp:1}}",
+			"@container (max-width: 500px){.npx-title{font-size:16px}.npx-tab{padding:5px 9px;font-size:12.5px}.npx-panel{padding:13px 14px}.npx-form{gap:12px 14px}}",
+			"@container (max-width: 380px){.npx-top{flex-direction:column;align-items:flex-start}.npx-tabs{margin-left:0}.npx-form{grid-template-columns:1fr}}"].join("");
 
 		var NS = "net-proxy";
 		var zh = {
@@ -179,6 +198,7 @@ window.__ModuleLoader__.load({
 			fallbackDown: "代理不可达，已自动直连（流量不经代理）；代理一恢复就切回。",
 			fallbackDownOff: "代理不可达，仍按配置发往代理（可能断网）；已关闭自动直连。",
 			protocol: "协议",
+			protocolHint: "HTTP 走 CONNECT 隧道；SOCKS5 适用代理本身支持 SOCKS 的场景。",
 			alpn: "TLS ALPN",
 			alpnHint: "默认只声明 HTTP/1.1。部分代理见到 h2 会重置连接，此时保持默认。",
 			alpnH1: "仅 HTTP/1.1（默认）",
@@ -294,6 +314,7 @@ window.__ModuleLoader__.load({
 			fallbackDown: "Proxy unreachable — switched to direct (traffic bypasses the proxy); back as soon as it returns.",
 			fallbackDownOff: "Proxy unreachable — still sending to it (may be offline); automatic fallback is off.",
 			protocol: "Protocol",
+			protocolHint: "HTTP uses a CONNECT tunnel; SOCKS5 fits proxies that speak SOCKS.",
 			alpn: "TLS ALPN",
 			alpnHint: "HTTP/1.1 only by default. Some proxies reset connections that offer h2 — keep the default there.",
 			alpnH1: "HTTP/1.1 only (default)",
@@ -910,13 +931,13 @@ window.__ModuleLoader__.load({
 			}) });
 		}
 
-		/** 目标主机 TOP：渐变横条按占比，有错误记录的主机条为红色系。 */
+		/** 目标主机 TOP：渐变横条按占比，有错误记录的主机条为红色系。宽卡片内两列排布。 */
 		function TopHostsChart(props) {
 			var rows = props.rows;
 			var max = rows.length ? Math.max(rows[0].count, 1) : 1;
 			var gradOk = "linear-gradient(90deg,var(--dsw-alias-brand-primary,#4f8cff),rgba(77,208,225,.55))";
 			var gradErr = "linear-gradient(90deg,var(--dsw-alias-label-danger,#e74c3c),rgba(255,138,101,.55))";
-			return react_jsx_runtime.jsx("div", { children: rows.map(function (r) {
+			return react_jsx_runtime.jsx("div", { className: "npx-hosts-grid", children: rows.map(function (r) {
 				return react_jsx_runtime.jsxs("div", { className: "npx-hbar-row", children: [
 					react_jsx_runtime.jsx("span", { className: "npx-hbar-name", title: r.host, children: r.host }),
 					react_jsx_runtime.jsx("span", { className: "npx-hbar-track", children: react_jsx_runtime.jsx("span", { className: "npx-hbar-fill", style: { width: Math.max(4, (r.count / max) * 100) + "%", background: r.errors ? gradErr : gradOk }, title: r.host + " · " + r.count + (r.errors ? " / ✕" + r.errors : "") }) }),
@@ -987,26 +1008,17 @@ window.__ModuleLoader__.load({
 		}
 
 		function Field(props) {
-			return react_jsx_runtime.jsx("label", { className: "npx-field" + (props.full ? " npx-full" : ""), children: [
+			return react_jsx_runtime.jsx("label", { className: "npx-field" + (props.full ? " npx-full" : ""), title: props.title, children: [
 				react_jsx_runtime.jsx("span", { className: "npx-field-label", children: props.label }),
 				props.children,
-				props.hint ? react_jsx_runtime.jsx("small", { className: "npx-field-hint", children: props.hint }) : null,
 			] });
 		}
 
 		// ── 纯展示子组件（拆分自 NetProxySection 的巨型 return）──
 		function Header(props) {
 			return react_jsx_runtime.jsx("header", { className: "npx-header", children: [
-				react_jsx_runtime.jsx("div", { className: "npx-kicker", children: props.t("kicker") }),
 				react_jsx_runtime.jsx("h2", { className: "npx-title", children: props.t("nav") }),
-				react_jsx_runtime.jsx("p", { className: "npx-intro", children: props.t("subtitle") }),
-			] });
-		}
-
-		function StatusBadge(props) {
-			return react_jsx_runtime.jsx("div", { className: "npx-panel-head", children: [
-				react_jsx_runtime.jsx("h3", { children: props.t("status") }),
-				react_jsx_runtime.jsx("span", { className: "npx-badge " + props.badgeCls, children: props.badgeLabel }),
+				react_jsx_runtime.jsx("p", { className: "npx-intro", title: props.t("subtitle"), children: props.t("subtitle") }),
 			] });
 		}
 
@@ -1187,52 +1199,54 @@ window.__ModuleLoader__.load({
 			var fallbackLine = fallbackDown ? (fallbackDirect ? t("fallbackDown") : t("fallbackDownOff")) : null;
 
 			return react_jsx_runtime.jsx("div", { className: "npx-root", children: [
-				react_jsx_runtime.jsx(Header, { t: t }),
-				react_jsx_runtime.jsx("div", { className: "npx-tabs", children: [
-					react_jsx_runtime.jsx("button", { className: "npx-tab" + (tab === "proxy" ? " on" : ""), onClick: function () { setTab("proxy"); }, children: t("tabProxy") }),
-					react_jsx_runtime.jsx("button", { className: "npx-tab" + (tab === "log" ? " on" : ""), onClick: function () { setTab("log"); }, children: t("tabLog") }),
-					react_jsx_runtime.jsx("button", { className: "npx-tab" + (tab === "charts" ? " on" : ""), onClick: function () { setTab("charts"); }, children: t("tabCharts") }),
+				react_jsx_runtime.jsxs("div", { className: "npx-top", children: [
+					react_jsx_runtime.jsx(Header, { t: t, badgeCls: statusBadge[1], badgeLabel: statusBadge[0] }),
+					react_jsx_runtime.jsx("div", { className: "npx-tabs", children: [
+						react_jsx_runtime.jsx("button", { className: "npx-tab" + (tab === "proxy" ? " on" : ""), onClick: function () { setTab("proxy"); }, children: t("tabProxy") }),
+						react_jsx_runtime.jsx("button", { className: "npx-tab" + (tab === "log" ? " on" : ""), onClick: function () { setTab("log"); }, children: t("tabLog") }),
+						react_jsx_runtime.jsx("button", { className: "npx-tab" + (tab === "charts" ? " on" : ""), onClick: function () { setTab("charts"); }, children: t("tabCharts") }),
+					] }),
 				] }),
 				tab === "log" ? react_jsx_runtime.jsx(LogPanel, { t: t }) : tab === "charts" ? react_jsx_runtime.jsx(ChartPanel, { t: t }) : react_jsx_runtime.jsx("section", { className: "npx-panel", children: [
-					react_jsx_runtime.jsx(StatusBadge, { t: t, badgeCls: statusBadge[1], badgeLabel: statusBadge[0] }),
 					// 开关即时生效（v0.7.16）：勾选立即保存应用；输入框仍走「保存」按钮
-					react_jsx_runtime.jsx(StatusToggle, { t: t, enabled: enabled, onChange: function (e) { applySwitch(e.target.checked, followSystem); } }),
-					react_jsx_runtime.jsx("div", { className: "npx-switch", children: [
-						react_jsx_runtime.jsx("input", { type: "checkbox", checked: Boolean(followSystem), onChange: function (e) { applySwitch(enabled, e.target.checked); } }),
-						react_jsx_runtime.jsx("span", { children: t("follow") }),
+					react_jsx_runtime.jsxs("div", { className: "npx-toggles", children: [
+						react_jsx_runtime.jsx(StatusToggle, { t: t, enabled: enabled, onChange: function (e) { applySwitch(e.target.checked, followSystem); } }),
+						react_jsx_runtime.jsx("div", { className: "npx-switch", title: t("followHintShort"), children: [
+							react_jsx_runtime.jsx("input", { type: "checkbox", checked: Boolean(followSystem), onChange: function (e) { applySwitch(enabled, e.target.checked); } }),
+							react_jsx_runtime.jsx("span", { children: t("follow") }),
+						] }),
+						react_jsx_runtime.jsx("div", { className: "npx-switch", title: t("fallbackHint"), children: [
+							react_jsx_runtime.jsx("input", { type: "checkbox", checked: Boolean(fallbackDirect), onChange: function (e) { setFallbackDirect(e.target.checked); setApplied(false); } }),
+							react_jsx_runtime.jsx("span", { children: t("fallbackDirect") }),
+						] }),
 					] }),
-					react_jsx_runtime.jsx("div", { className: "npx-switch", children: [
-						react_jsx_runtime.jsx("input", { type: "checkbox", checked: Boolean(fallbackDirect), onChange: function (e) { setFallbackDirect(e.target.checked); setApplied(false); } }),
-						react_jsx_runtime.jsx("span", { children: t("fallbackDirect") }),
-					] }),
-					react_jsx_runtime.jsx("div", { className: "npx-field-hint", children: t("fallbackHint") }),
 					fallbackLine ? react_jsx_runtime.jsx("div", { className: "npx-alert err", role: "status", children: fallbackLine }) : null,
-					followSystem ? react_jsx_runtime.jsx("div", { className: "npx-field-hint", children: [
-						react_jsx_runtime.jsx("div", { children: t("followHintShort") }),
-						followStateText ? react_jsx_runtime.jsx("div", { style: { marginTop: 4 }, children: followStateText }) : null,
+					followSystem && (followStateText || following) ? react_jsx_runtime.jsx("div", { className: "npx-field-hint", children: [
+						followStateText ? react_jsx_runtime.jsx("div", { children: followStateText }) : null,
 						following ? react_jsx_runtime.jsx("div", { style: { marginTop: 4 }, children: t("followManualNote") }) : null,
 					] }) : null,
 					// 红/绿横幅 + 统一文字「（跟随系统）： 地址」：绿=生效红=未生效，状态只看颜色。
 					following ? react_jsx_runtime.jsx("div", { className: on ? "npx-alert ok" : "npx-alert err", style: { fontWeight: 600 }, children: followBannerText }) : null,
 					harnessLine ? react_jsx_runtime.jsx("div", { className: "npx-field-hint", style: { color: "var(--dsw-alias-label-warning,#f1c40f)" }, children: harnessLine }) : null,
 					react_jsx_runtime.jsx("div", { className: "npx-form", children: [
-						react_jsx_runtime.jsx(Field, { label: t("protocol"), children: react_jsx_runtime.jsx("select", { value: protocol, onChange: function (e) { setProtocol(e.target.value); setApplied(false); }, style: { height: 32, background: "var(--dsw-alias-bg-layer-1,#12151b)", color: "var(--dsw-alias-label-primary)", border: "1px solid var(--dsw-alias-border-l2,#2a2f3a)", borderRadius: 8, padding: "0 8px", font: "inherit" }, children: [react_jsx_runtime.jsx("option", { value: "http", children: t("http") }), react_jsx_runtime.jsx("option", { value: "socks5", children: t("socks5") })] }) }),
-						react_jsx_runtime.jsx(Field, { label: t("alpn"), hint: t("alpnHint"), children: react_jsx_runtime.jsx("select", { value: alpn, "aria-label": t("alpn"), onChange: function (e) { setAlpn(e.target.value); setApplied(false); }, style: { height: 32, background: "var(--dsw-alias-bg-layer-1,#12151b)", color: "var(--dsw-alias-label-primary)", border: "1px solid var(--dsw-alias-border-l2,#2a2f3a)", borderRadius: 8, padding: "0 8px", font: "inherit" }, children: [react_jsx_runtime.jsx("option", { value: "http/1.1", children: t("alpnH1") }), react_jsx_runtime.jsx("option", { value: "h2", children: t("alpnH2") }), react_jsx_runtime.jsx("option", { value: "off", children: t("alpnOff") })] }) }),
-						alpn === "h2" ? react_jsx_runtime.jsx(Field, { label: t("h2Fallback"), hint: t("h2FallbackHint"), children: react_jsx_runtime.jsx("input", { type: "checkbox", checked: h2Fallback, "aria-label": t("h2Fallback"), onChange: function (e) { setH2Fallback(e.target.checked); setApplied(false); } }) }) : null,
-						react_jsx_runtime.jsx(Field, { label: t("host"), children: react_jsx_runtime.jsx(Input, { value: host, placeholder: t("placeholderHost"), onChange: function (e) { setHost(e.target.value); setApplied(false); } }) }),						react_jsx_runtime.jsx(Field, { label: t("port"), children: react_jsx_runtime.jsx(Input, { value: port, placeholder: t("placeholderPort"), onChange: function (e) { setPort(e.target.value); setApplied(false); } }) }),
+						react_jsx_runtime.jsx(Field, { label: t("protocol"), title: t("protocolHint"), children: react_jsx_runtime.jsx("select", { value: protocol, onChange: function (e) { setProtocol(e.target.value); setApplied(false); }, children: [react_jsx_runtime.jsx("option", { value: "http", children: t("http") }), react_jsx_runtime.jsx("option", { value: "socks5", children: t("socks5") })] }) }),
+						react_jsx_runtime.jsx(Field, { label: t("host"), children: react_jsx_runtime.jsx(Input, { value: host, placeholder: t("placeholderHost"), onChange: function (e) { setHost(e.target.value); setApplied(false); } }) }),
+						react_jsx_runtime.jsx(Field, { label: t("port"), children: react_jsx_runtime.jsx(Input, { value: port, placeholder: t("placeholderPort"), onChange: function (e) { setPort(e.target.value); setApplied(false); } }) }),
+						react_jsx_runtime.jsx(Field, { label: t("timeout"), children: react_jsx_runtime.jsx(Input, { type: "number", min: "0.001", max: "2147483.647", step: "0.001", value: timeoutSeconds, "aria-label": t("timeout"), "aria-invalid": !timeoutValid, "aria-describedby": !timeoutValid ? "npx-timeout-error" : undefined, onChange: function (e) { setTimeoutSeconds(e.target.value); setApplied(false); setSaveErr(false); } }) }),
 						react_jsx_runtime.jsx(Field, { label: t("username"), children: react_jsx_runtime.jsx(Input, { value: username, onChange: function (e) { setUsername(e.target.value); setApplied(false); } }) }),
 						react_jsx_runtime.jsx(Field, { label: t("password"), children: react_jsx_runtime.jsx(Input, { type: "password", value: password, onChange: function (e) { setPassword(e.target.value); setApplied(false); } }) }),
-						react_jsx_runtime.jsx(Field, { full: true, label: t("noProxy"), hint: t("noProxyHint"), children: react_jsx_runtime.jsx(Input, { value: noProxy, onChange: function (e) { setNoProxy(e.target.value); setApplied(false); } }) }),
-						react_jsx_runtime.jsx(Field, { full: true, label: t("timeout"), children: react_jsx_runtime.jsx(Input, { type: "number", min: "0.001", max: "2147483.647", step: "0.001", value: timeoutSeconds, "aria-label": t("timeout"), "aria-invalid": !timeoutValid, "aria-describedby": !timeoutValid ? "npx-timeout-error" : undefined, onChange: function (e) { setTimeoutSeconds(e.target.value); setApplied(false); setSaveErr(false); } }) }),
+						react_jsx_runtime.jsx(Field, { label: t("alpn"), title: t("alpnHint"), children: react_jsx_runtime.jsx("select", { value: alpn, "aria-label": t("alpn"), onChange: function (e) { setAlpn(e.target.value); setApplied(false); }, children: [react_jsx_runtime.jsx("option", { value: "http/1.1", children: t("alpnH1") }), react_jsx_runtime.jsx("option", { value: "h2", children: t("alpnH2") }), react_jsx_runtime.jsx("option", { value: "off", children: t("alpnOff") })] }) }),
+						alpn === "h2" ? react_jsx_runtime.jsx(Field, { label: t("h2Fallback"), title: t("h2FallbackHint"), children: react_jsx_runtime.jsx("input", { type: "checkbox", checked: h2Fallback, "aria-label": t("h2Fallback"), onChange: function (e) { setH2Fallback(e.target.checked); setApplied(false); } }) }) : null,
+						react_jsx_runtime.jsx(Field, { full: true, label: t("noProxy"), title: t("noProxyHint"), children: react_jsx_runtime.jsx(Input, { value: noProxy, onChange: function (e) { setNoProxy(e.target.value); setApplied(false); } }) }),
 					] }),
 					!timeoutValid ? react_jsx_runtime.jsx("div", { id: "npx-timeout-error", className: "npx-alert err", role: "alert", children: t("timeoutInvalid") }) : null,
-					saveErr ? react_jsx_runtime.jsx("div", { className: "npx-alert err", children: t("saveFailed") }) : null,
-					switchErr ? react_jsx_runtime.jsx("div", { className: "npx-alert err", children: t("switchFailed") }) : null,
-					applied ? react_jsx_runtime.jsx("div", { className: "npx-alert ok", children: t("saved") }) : null,
 					react_jsx_runtime.jsx("div", { className: "npx-save", children: [
 						react_jsx_runtime.jsx(Button, { variant: "primary", disabled: !ready || unreachable || !timeoutValid, onClick: save, children: t("save") }),
 						react_jsx_runtime.jsx(Button, { variant: "outline", onClick: reloadNow, children: t("reload") }),
 						react_jsx_runtime.jsx(Button, { variant: "outline", disabled: probe.running || unreachable, onClick: testNow, children: probe.running ? t("testing") : t("test") }),
+						saveErr ? react_jsx_runtime.jsx("span", { className: "npx-msg err", children: t("saveFailed") }) : null,
+						switchErr ? react_jsx_runtime.jsx("span", { className: "npx-msg err", children: t("switchFailed") }) : null,
+						applied ? react_jsx_runtime.jsx("span", { className: "npx-msg ok", children: t("saved") }) : null,
 					] }),
 					probe.res ? react_jsx_runtime.jsx(ProbeResult, { t: t, res: probe.res }) : null,
 				] }),

@@ -9,7 +9,7 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import path from "node:path";
-import { fileURLToPath } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 import semver from "semver";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -30,10 +30,14 @@ const SUPPORTED_DSH = [
   "0.3.0-rc.1",
   "0.3.1",
   "0.3.9",
+  "0.4.0-alpha.1",
+  "0.4.0-rc.1",
+  "0.4.1",
+  "0.4.9",
 ];
 
 /** 已发布且本插件实际验证过的 DSH 版本：这些要逐个登记，市场面板才能显示「兼容」。 */
-const VERIFIED_RELEASES = ["0.1.7-rc.2", "0.2.0-rc.1", "0.2.0-rc.2", "0.3.0-rc.1"];
+const VERIFIED_RELEASES = ["0.1.7-rc.2", "0.2.0-rc.1", "0.2.0-rc.2", "0.3.0-rc.1", "0.4.0-rc.1"];
 
 /**
  * 复刻 dsh-app-boot 的 evaluatePluginCompatibility 的 peer 判定部分。
@@ -103,6 +107,14 @@ test("manifest: client bundle 满足 dsh-client-modules 的装载前提", () => 
   assert.equal(pkg.dsh?.client?.platform, "web");
   assert.equal(pkg.exports?.["./client"], "./lib/client.js");
   assert.ok(fs.existsSync(path.join(ROOT, "lib", "client.js")), "client bundle 必须随包发布");
+});
+
+test("manifest: 发布入口已构建且可导入", async () => {
+  const entry = path.resolve(ROOT, pkg.exports?.["."] || pkg.main);
+  assert.ok(fs.existsSync(entry), `发布入口缺失: ${entry}（先执行 npm run build）`);
+  const mod = await import(pathToFileURL(entry).href);
+  assert.equal(mod.name, "net-proxy");
+  assert.equal(typeof mod.apply, "function");
 });
 
 test("manifest: dsh.client.inject 覆盖 client 入口 inject 的全部服务", () => {

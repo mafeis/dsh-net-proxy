@@ -10,7 +10,7 @@
 // 每一条错误。退出码非 0 = 存在硬错误。
 import path from "node:path";
 import fs from "node:fs/promises";
-import { pathToFileURL } from "node:url";
+import { fileURLToPath, pathToFileURL } from "node:url";
 
 const root = process.argv[2] || process.env.DSH_PACKAGE_ROOT;
 if (!root) {
@@ -55,7 +55,17 @@ ctx.baseUrl = asUrl(path.join(abs, "plugin-probe") + path.sep);
 await step("mount Loader", () => ctx.plugin(Loader));
 await step("mount dsh-host-webserver", () => ctx.plugin(WebServer, { host: "127.0.0.1", port: 0 }));
 
-const netProxy = await import("../lib/index.js");
+// 默认挂载发布入口（package.json exports["."] → dist/index.js），
+// 用它验证“真正会被 DSH 装载的那份产物”；未构建时回退到可读源码。
+const pluginRoot = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const pkg = JSON.parse(await fs.readFile(path.join(pluginRoot, "package.json"), "utf8"));
+let entryFile = path.resolve(pluginRoot, pkg.exports?.["."] || pkg.main || "lib/index.js");
+const exists = await fs.access(entryFile).then(() => true, () => false);
+if (!exists) {
+  entryFile = path.join(pluginRoot, "lib", "index.js");
+}
+console.log(`# plugin entry file: ${path.relative(pluginRoot, entryFile)}`);
+const netProxy = await import(asUrl(entryFile));
 console.log(`# plugin entry: name=${netProxy.name} inject=${JSON.stringify(netProxy.inject)}`);
 await step("mount dsh-net-proxy", () => ctx.plugin(netProxy));
 
