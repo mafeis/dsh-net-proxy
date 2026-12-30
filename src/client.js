@@ -66,7 +66,7 @@ window.__ModuleLoader__.load({
 			".npx-log-list::-webkit-scrollbar-thumb{background:var(--dsw-alias-border-l1,#39414f);border-radius:3px}",
 			".npx-log-more{display:flex;justify-content:center;padding:2px 0 4px}",
 			// ── 日志列表（v0.7.9）：配色全部回归宿主主题变量，结构只留层次 ──
-			".npx-log-item{position:relative;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:9px;padding:7px 12px 7px 14px;background:var(--dsw-alias-bg-layer-1,#12151b);cursor:pointer;transition:border-color .14s,background .14s;overflow:hidden}",
+			".npx-log-item{flex:none;position:relative;border:1px solid var(--dsw-alias-border-l2,#2a2f3a);border-radius:9px;padding:7px 12px 7px 14px;background:var(--dsw-alias-bg-layer-1,#12151b);cursor:pointer;transition:border-color .14s,background .14s;overflow:hidden}",
 			".npx-log-item::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--edge,var(--dsw-alias-border-l2,#3a4354));transition:width .14s}",
 			".npx-log-item:hover{border-color:var(--dsw-alias-brand-primary,#4f8cff);background:var(--dsw-alias-bg-layer-2,#161a23)}",
 			".npx-log-item:hover::before{width:5px}",
